@@ -1,0 +1,168 @@
+{% extends "album/base.html" %}
+{% load static %}
+
+{% block title %}Inicio - Álbum de Estudiantes{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 fade-in">
+    <div class="bg-white rounded-2xl shadow-md p-6 card-hover border-l-4 border-blue-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase tracking-wide">Cursos</p>
+                <p class="text-4xl font-bold text-gray-800 mt-1">{{ cursos.count }}</p>
+            </div>
+            <div class="bg-blue-100 p-4 rounded-full">
+                <i class="fas fa-book text-2xl text-blue-600"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-6 card-hover border-l-4 border-green-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase tracking-wide">Estudiantes</p>
+                <p class="text-4xl font-bold text-gray-800 mt-1">{{ estudiantes.count }}</p>
+            </div>
+            <div class="bg-green-100 p-4 rounded-full">
+                <i class="fas fa-users text-2xl text-green-600"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-6 card-hover border-l-4 border-purple-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase tracking-wide">Fichas</p>
+                <p class="text-4xl font-bold text-gray-800 mt-1">{{ fichas_count }}</p>
+            </div>
+            <div class="bg-purple-100 p-4 rounded-full">
+                <i class="fas fa-file-alt text-2xl text-purple-600"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if cursos %}
+<div class="mb-12 fade-in">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+        <i class="fas fa-book-open text-blue-600"></i>
+        Cursos
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for curso in cursos %}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover">
+            <div class="gradient-header px-6 py-4 text-white">
+                <h3 class="text-lg font-bold">{{ curso.nombre }}</h3>
+                <p class="text-purple-200 text-sm">
+                    <i class="fas fa-calendar-alt mr-1"></i>Año {{ curso.anio }}
+                </p>
+            </div>
+            <div class="p-6">
+                {% if curso.descripcion %}
+                <p class="text-gray-600 text-sm mb-4">{{ curso.descripcion }}</p>
+                {% endif %}
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2 text-sm text-gray-500">
+                        <i class="fas fa-user-graduate text-blue-500"></i>
+                        {{ curso.estudiantes.count }} estudiante{{ curso.estudiantes.count|pluralize }}
+                    </span>
+                    <a href="#estudiantes-{{ curso.id }}"
+                       class="text-purple-600 hover:text-purple-800 text-sm font-medium transition-colors">
+                        Ver estudiantes <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if estudiantes %}
+<div class="fade-in">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+        <i class="fas fa-address-book text-green-600"></i>
+        Estudiantes
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for estudiante in estudiantes %}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+            <div class="relative">
+                {% if estudiante.foto %}
+                <img src="{{ estudiante.foto.url }}" alt="{{ estudiante.nombre }}"
+                     class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                {% else %}
+                <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center">
+                    <span class="text-6xl text-white font-light">
+                        {{ estudiante.nombre|first|upper }}{{ estudiante.apellido|first|upper }}
+                    </span>
+                </div>
+                {% endif %}
+                <div class="absolute top-3 right-3">
+                    <span class="bg-white/90 backdrop-blur-sm text-gray-700 text-xs font-medium px-3 py-1.5 rounded-full shadow">
+                        <i class="fas fa-id-card mr-1"></i>{{ estudiante.cedula }}
+                    </span>
+                </div>
+            </div>
+            <div class="p-5">
+                <h3 class="text-lg font-bold text-gray-800">{{ estudiante.nombre }} {{ estudiante.apellido }}</h3>
+                <div class="mt-3 space-y-2 text-sm text-gray-500">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-birthday-cake text-pink-500 w-4"></i>
+                        <span>{{ estudiante.fecha_nacimiento|date:"d/m/Y" }}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-graduation-cap text-blue-500 w-4"></i>
+                        <span>{{ estudiante.curso.nombre }} - {{ estudiante.curso.anio }}</span>
+                    </div>
+                </div>
+                {% if estudiante.ficha %}
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <details class="group">
+                        <summary class="text-sm font-medium text-purple-600 cursor-pointer hover:text-purple-800 transition-colors flex items-center gap-2">
+                            <i class="fas fa-file-alt"></i>
+                            Ficha socioeconómica
+                            <i class="fas fa-chevron-down ml-auto text-xs group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <div class="mt-3 text-sm text-gray-600 space-y-2">
+                            <p><span class="font-medium">Dirección:</span> {{ estudiante.ficha.direccion }}</p>
+                            <p><span class="font-medium">Teléfono:</span> {{ estudiante.ficha.telefono_contacto }}</p>
+                            {% if estudiante.ficha.nombre_padre %}
+                            <p><span class="font-medium">Padre:</span> {{ estudiante.ficha.nombre_padre }}</p>
+                            {% endif %}
+                            {% if estudiante.ficha.nombre_madre %}
+                            <p><span class="font-medium">Madre:</span> {{ estudiante.ficha.nombre_madre }}</p>
+                            {% endif %}
+                            {% if estudiante.ficha.tipo_vivienda %}
+                            <p><span class="font-medium">Vivienda:</span> {{ estudiante.ficha.get_tipo_vivienda_display }}</p>
+                            {% endif %}
+                            {% if estudiante.ficha.seguro_medico %}
+                            <p class="text-green-600"><i class="fas fa-check-circle"></i> Tiene seguro médico</p>
+                            {% endif %}
+                            {% if estudiante.ficha.observaciones %}
+                            <p><span class="font-medium">Obs:</span> {{ estudiante.ficha.observaciones }}</p>
+                            {% endif %}
+                        </div>
+                    </details>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if not cursos and not estudiantes %}
+<div class="text-center py-20 fade-in">
+    <div class="text-8xl mb-6 text-gray-300">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-600 mb-2">No hay datos aún</h2>
+    <p class="text-gray-400 mb-6">Agregá cursos y estudiantes desde el panel de administración.</p>
+    <a href="/admin/" class="inline-flex items-center gap-2 bg-purple-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-purple-700 transition-colors shadow-lg shadow-purple-200">
+        <i class="fas fa-plus-circle"></i>
+        Ir al Admin
+    </a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Álbum de Estudiantes{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in:nth-child(2) { animation-delay: 0.1s; }
+        .fade-in:nth-child(3) { animation-delay: 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="gradient-header text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <a href="{% url 'home' %}" class="flex items-center space-x-3 group">
+                    <i class="fas fa-graduation-cap text-3xl group-hover:scale-110 transition-transform"></i>
+                    <h1 class="text-2xl font-bold tracking-tight">Álbum de Estudiantes</h1>
+                </a>
+                <nav class="flex items-center space-x-6">
+                    <a href="{% url 'home' %}" class="hover:text-purple-200 transition-colors flex items-center gap-2">
+                        <i class="fas fa-home"></i>
+                        <span class="hidden sm:inline">Inicio</span>
+                    </a>
+                    <a href="/admin/" class="hover:text-purple-200 transition-colors flex items-center gap-2">
+                        <i class="fas fa-cog"></i>
+                        <span class="hidden sm:inline">Admin</span>
+                    </a>
+                    <a href="/api/" class="hover:text-purple-200 transition-colors flex items-center gap-2">
+                        <i class="fas fa-code"></i>
+                        <span class="hidden sm:inline">API</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-500 text-sm">
+            <p>&copy; {% now "Y" %} Álbum de Estudiantes &mdash; 3º A Informática</p>
+        </div>
+    </footer>
+</body>
+</html>
